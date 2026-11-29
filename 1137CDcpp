@@ -1,0 +1,50 @@
+#include <bits/stdc++.h>
+#include <ext/pb_ds/assoc_container.hpp>
+#include <ext/pb_ds/tree_policy.hpp>
+using namespace std;
+using namespace __gnu_pbds;
+
+#define ordered_set tree<pair<ll,ll>, null_type, less<pair<ll,ll>>, rb_tree_tag, tree_order_statistics_node_update>
+
+using namespace std;
+using ll = long long;
+
+inline void fastio() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+}
+
+void solve() {
+    ll n;
+    cin>>n;
+    vector<ll> a(n);
+    for(ll i=0;i<n;i++) cin>>a[i];
+    vector<ll> sums;
+    ll sum = 0;
+    for(ll i=0;i<n;i++){
+        sum+=a[i];
+        if(sum<0){
+            cout<<-1<<endl;
+            return;
+        }
+        sums.push_back(sum);
+    }
+    ordered_set st;
+    ll ans=  0;
+    for(ll i=0;i<n;i++){
+        ll x = sums[i];
+        ll cnt = st.order_of_key({x,n});
+        ll y = st.size() - cnt;
+        ans+=y;
+        st.insert({x,i});
+    }
+    cout<<ans<<endl;
+}
+
+int main() {
+    fastio();
+    ll t=1;
+    cin>>t;
+    while (t--) solve();
+    return 0;
+}
